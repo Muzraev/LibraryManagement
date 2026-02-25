@@ -1,0 +1,82 @@
+﻿<Window x:Class="LibraryManagement.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление библиотекой" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Меню -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="Управление">
+                <MenuItem Header="Авторы" Click="ManageAuthors_Click"/>
+                <MenuItem Header="Жанры" Click="ManageGenres_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Панель фильтрации -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,10">
+            <StackPanel>
+                <TextBlock Text="Фильтры" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <Label Content="Поиск по названию:"/>
+                        <TextBox x:Name="txtSearch" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <Label Content="Фильтр по автору:"/>
+                        <ComboBox x:Name="cmbAuthorFilter" 
+                                  ItemsSource="{Binding Authors}"
+                                  DisplayMemberPath="FullName"
+                                  SelectedItem="{Binding SelectedAuthor}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <Label Content="Фильтр по жанру:"/>
+                        <ComboBox x:Name="cmbGenreFilter" 
+                                  ItemsSource="{Binding Genres}"
+                                  DisplayMemberPath="Name"
+                                  SelectedItem="{Binding SelectedGenre}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid для книг -->
+        <DataGrid Grid.Row="2" 
+                  ItemsSource="{Binding Books}"
+                  SelectedItem="{Binding SelectedBook}"
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  Margin="0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.FullName}" Width="150"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="100"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="70"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="120"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding QuantityInStock}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель кнопок -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <Button Content="Добавить" Width="100" Margin="5" Command="{Binding AddBookCommand}"/>
+            <Button Content="Редактировать" Width="100" Margin="5" Command="{Binding EditBookCommand}"/>
+            <Button Content="Удалить" Width="100" Margin="5" Command="{Binding DeleteBookCommand}"/>
+            <Button Content="Обновить" Width="100" Margin="5" Command="{Binding RefreshCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
